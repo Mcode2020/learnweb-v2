@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { ArrowRight, ArrowLeft, Mail, CheckCircle2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const ResetPassword = () => {
   const [email, setEmail] = useState('');
@@ -94,9 +95,9 @@ const ResetPassword = () => {
 
             {/* Back to Login Link */}
             <div className="mt-10 text-center">
-              <a href="/login" className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-slate-900 transition-colors group">
+              <Link to="/login" className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-slate-900 transition-colors group">
                 <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-1" /> Back to log in
-              </a>
+              </Link>
             </div>
 
           </div>

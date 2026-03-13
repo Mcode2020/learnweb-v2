@@ -14,32 +14,41 @@ const X = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const UserIcon = ({ className }: { className?: string }) => (
-  <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-  </svg>
-);
-
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
-  const [selectedLang, setSelectedLang] = useState({ name: 'English', flag: '/images/flags/us.svg' });
-  const [isLoggedIn, setIsLoggedIn] = useState(false); // Simulated authentication state
+  const [selectedLang, setSelectedLang] = useState({ name: 'English', flag: '/images/flags/us.svg', code: 'en' });
 
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   const languages = [
-    { name: 'English', flag: '/images/flags/us.svg' },
-    { name: 'Español', flag: '/images/flags/es.svg' },
-    { name: 'Français', flag: '/images/flags/fr.svg' }
+    { name: 'English', flag: '/images/flags/us.svg', code: 'en' },
+    { name: 'Español', flag: '/images/flags/es.svg', code: 'es' },
+    { name: 'Français', flag: '/images/flags/fr.svg', code: 'fr' }
   ];
+
+  const setGoogleTranslateCookie = (langCode: string) => {
+    const cookieValue = `/en/${langCode}`;
+    document.cookie = `googtrans=${cookieValue};path=/`;
+  };
+
+  const applyGoogleTranslateLanguage = (langCode: string, retries = 20) => {
+    setGoogleTranslateCookie(langCode);
+
+    const combo = document.querySelector('.goog-te-combo') as HTMLSelectElement | null;
+    if (combo) {
+      combo.value = langCode;
+      combo.dispatchEvent(new Event('change'));
+      return;
+    }
+
+    if (retries > 0) {
+      window.setTimeout(() => applyGoogleTranslateLanguage(langCode, retries - 1), 250);
+    }
+  };
 
   const closeMenu = () => {
     setIsMenuOpen(false);
-  };
-
-  const handleLogin = () => {
-    setIsLoggedIn(true);
   };
 
   useEffect(() => {
@@ -94,6 +103,7 @@ const Header = () => {
                       key={lang.name}
                       onClick={() => {
                         setSelectedLang(lang);
+                        applyGoogleTranslateLanguage(lang.code);
                         setIsLangMenuOpen(false);
                       }}
                       className="flex items-center gap-2 w-full px-4 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-100"
@@ -106,28 +116,15 @@ const Header = () => {
               )}
             </div>
 
-            {/* Conditional Rendering for Auth Buttons */}
-            {isLoggedIn ? (
-              <Link 
-                to="/my-account" 
-                title="My Account"
-                className="flex items-center justify-center w-10 h-10 rounded-full bg-[#a65d53] text-white transition-all shadow-[0_4px_14px_0_rgba(166,93,83,0.39)] hover:shadow-[0_6px_20px_rgba(166,93,83,0.23)] hover:-translate-y-0.5 hover:bg-[#8c4e45]"
-              >
-                <UserIcon className="w-5 h-5" />
-              </Link>
-            ) : (
-              <>
-                <button 
-                  onClick={handleLogin}
-                  className="text-sm font-bold transition-colors text-slate-300 hover:text-white whitespace-nowrap"
-                >
-                  Login
-                </button>
-                <Link to="/signup" className="text-sm font-bold bg-[#a65d53] text-white px-6 py-2.5 rounded-full hover:bg-[#8c4e45] transition-all shadow-[0_4px_14px_0_rgba(166,93,83,0.39)] hover:shadow-[0_6px_20px_rgba(166,93,83,0.23)] hover:-translate-y-0.5 whitespace-nowrap">
-                  Sign Up
-                </Link>
-              </>
-            )}
+            <Link 
+              to="/login"
+              className="text-sm font-bold transition-colors text-slate-300 hover:text-white whitespace-nowrap"
+            >
+              Login
+            </Link>
+            <Link to="/signup" className="text-sm font-bold bg-[#a65d53] text-white px-6 py-2.5 rounded-full hover:bg-[#8c4e45] transition-all shadow-[0_4px_14px_0_rgba(166,93,83,0.39)] hover:shadow-[0_6px_20px_rgba(166,93,83,0.23)] hover:-translate-y-0.5 whitespace-nowrap">
+              Sign Up
+            </Link>
           </div>
         </div>
 
@@ -152,33 +149,20 @@ const Header = () => {
           
           {/* Mobile Auth Buttons */}
           <div className="flex items-center gap-3 mt-2">
-            {isLoggedIn ? (
-              <>
-                <Link 
-                  to="/my-account" 
-                  onClick={closeMenu}
-                  className="flex items-center justify-center shrink-0 w-12 h-12 rounded-full bg-[#a65d53] text-white shadow-lg hover:bg-[#8c4e45] transition-all"
-                >
-                  <UserIcon className="w-5 h-5" />
-                </Link>
-              </>
-            ) : (
-              <>
-                <button 
-                  onClick={handleLogin}
-                  className="flex-1 py-3 text-center text-sm font-bold transition-colors border border-slate-700 rounded-xl text-white hover:bg-slate-800"
-                >
-                  Login
-                </button>
-                <Link 
-                  to="/signup" 
-                  onClick={closeMenu} 
-                  className="flex-1 py-3 text-center text-sm font-bold text-white transition-colors bg-[#a65d53] rounded-xl shadow-lg hover:bg-[#8c4e45]"
-                >
-                  Sign Up
-                </Link>
-              </>
-            )}
+            <Link 
+              to="/login"
+              onClick={closeMenu}
+              className="flex-1 py-3 text-center text-sm font-bold transition-colors border border-slate-700 rounded-xl text-white hover:bg-slate-800"
+            >
+              Login
+            </Link>
+            <Link 
+              to="/signup" 
+              onClick={closeMenu} 
+              className="flex-1 py-3 text-center text-sm font-bold text-white transition-colors bg-[#a65d53] rounded-xl shadow-lg hover:bg-[#8c4e45]"
+            >
+              Sign Up
+            </Link>
           </div>
         </div>
       )}

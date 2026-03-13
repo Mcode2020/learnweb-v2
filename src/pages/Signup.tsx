@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const SignUp = () => {
   const [formData, setFormData] = useState({
@@ -138,9 +139,9 @@ const SignUp = () => {
                 />
                 <label htmlFor="terms" className="text-sm font-medium leading-relaxed text-slate-600">
                   I agree to the{' '}
-                  <a href="/terms-and-conditions" className="font-bold text-[#a65d53] hover:text-[#8c4e45] transition-colors">Terms of Service</a>
+                  <Link to="/terms-and-conditions" className="font-bold text-[#a65d53] hover:text-[#8c4e45] transition-colors">Terms of Service</Link>
                   {' '}and{' '}
-                  <a href="/privacy-policy" className="font-bold text-[#a65d53] hover:text-[#8c4e45] transition-colors">Privacy Policy</a>.
+                  <Link to="/privacy-policy" className="font-bold text-[#a65d53] hover:text-[#8c4e45] transition-colors">Privacy Policy</Link>.
                 </label>
               </div>
 
@@ -157,9 +158,9 @@ const SignUp = () => {
             {/* Login Link */}
             <p className="mt-10 text-sm font-medium text-center text-slate-500">
               Already have an account?{' '}
-              <a href="/login" className="font-bold text-[#a65d53] hover:text-[#8c4e45] transition-colors">
+              <Link to="/login" className="font-bold text-[#a65d53] hover:text-[#8c4e45] transition-colors">
                 Log in
-              </a>
+              </Link>
             </p>
 
           </div>

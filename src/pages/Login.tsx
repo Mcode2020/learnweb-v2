@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -88,7 +89,7 @@ const Login = () => {
                   </label>
                 </div>
                 
-                  <a href="/reset-password" className="font-bold text-[#a65d53] hover:text-[#8c4e45] transition-colors font-bold text-sm">Forgot your password?</a>
+                    <Link to="/reset-password" className="font-bold text-[#a65d53] hover:text-[#8c4e45] transition-colors font-bold text-sm">Forgot your password?</Link>
               </div>
 
               {/* Submit Button */}
@@ -104,9 +105,9 @@ const Login = () => {
             {/* Sign Up Link */}
             <p className="mt-10 text-sm font-medium text-center text-slate-500">
               Don't have an account?{' '}
-              <a href="/register" className="font-bold text-[#a65d53] hover:text-[#8c4e45] transition-colors">
+              <Link to="/signup" className="font-bold text-[#a65d53] hover:text-[#8c4e45] transition-colors">
                 Create a account
-              </a>
+              </Link>
             </p>
 
             <p className="text-sm font-medium text-slate-500 sm:text-base">
